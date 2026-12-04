@@ -444,6 +444,7 @@
 
       empty.style.display = "block";
       hint.classList.remove("countdown");
+      startButton.textContent = "Start battle";
       if (!preserveResult) result.style.display = "none";
 
       if (timer.textContent !== "0 seconds") {
@@ -521,6 +522,7 @@
       count.textContent = repetitions;
       wasInPose = false;
       result.style.display = "none";
+      startButton.textContent = "Start battle";
       timer.textContent = "20 seconds";
       hint.classList.remove("countdown");
       hint.textContent = "Score reset — start the battle";
