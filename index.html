@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Brazilian dance counter</title>
+  <meta name="referrer" content="strict-origin-when-cross-origin">
 
   <style>
     * {
@@ -188,6 +189,30 @@
       font-size: 13px;
     }
 
+    .contact {
+      margin-top: 18px;
+      color: #FFFFFF;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .music-title {
+      display: block;
+      margin: 18px 0 8px;
+      color: #69C9D0;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .music-video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      border-radius: 10px;
+      background: #010101;
+    }
+
     @media (max-width: 700px) {
       .layout {
         grid-template-columns: 1fr;
@@ -244,8 +269,24 @@
         <div class="count" id="count">0</div>
         <div class="label" id="timer">20 seconds</div>
 
+        <div class="music-title">Click to dance with music</div>
+        <iframe
+          class="music-video"
+          src="https://www.youtube.com/embed/G_CUXd4ympU?playsinline=1&rel=0"
+          title="Dance music video"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+
         <div class="privacy">
           Video is processed on this device. <br> Nothing is recorded or uploaded.
+        </div>
+        <div class="contact">
+          Have suggestion or encouter problem?<br>
+          Reach out to me<br>
+          tt - nyanlinn_0086<br>
+          dc - sexyhtainlin
         </div>
       </aside>
     </div>
