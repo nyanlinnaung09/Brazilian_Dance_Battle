@@ -82,6 +82,39 @@
       text-align: center;
     }
 
+    .result {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      display: none;
+      place-items: center;
+      text-align: center;
+      background: #010101;
+      color: #FFFFFF;
+      padding: 24px;
+    }
+
+    .result h2 {
+      margin: 0 0 12px;
+      color: #EE1D52;
+      font-size: clamp(42px, 7vw, 72px);
+    }
+
+    .result p {
+      margin: 0;
+      color: #69C9D0;
+      font-size: clamp(24px, 4vw, 38px);
+      font-weight: 700;
+    }
+
+    .result em {
+      display: block;
+      margin-top: 18px;
+      color: #FFFFFF;
+      font-size: clamp(16px, 2vw, 24px);
+      font-weight: 400;
+    }
+
     .hint {
       position: absolute;
       z-index: 3;
@@ -98,9 +131,14 @@
       bottom: auto;
       left: 50%;
       transform: translate(-50%, -50%);
-      font-size: 34px;
-      font-weight: 800;
+      width: auto;
+      padding: 0;
+      background: transparent;
+      font-size: 81px;
+      line-height: 1;
+      font-weight: 900;
       text-align: center;
+      text-shadow: 0 3px 12px #010101;
     }
 
     .btn {
@@ -186,6 +224,14 @@
             You will have 20 seconds to dance.
           </div>
 
+          <div class="result" id="result">
+            <div>
+              <h2>Congrats!</h2>
+              <p>You got total of <br> <span id="finalCount">0</span> 🇧🇷 dances <br> in 20s.</p>
+              <em>Use #BDC when posting ur result on tt or ig</em>
+            </div>
+          </div>
+
           <div class="hint" id="hint">Your pose will show here</div>
         </div>
 
@@ -214,6 +260,9 @@
     // Interface elements that show camera state, instructions, and the count.
     const empty = document.getElementById("empty");
     const hint = document.getElementById("hint");
+    const result = document.getElementById("result");
+    const finalCount = document.getElementById("finalCount");
+
     const count = document.getElementById("count");
     const timer = document.getElementById("timer");
     const startButton = document.getElementById("start");
@@ -340,7 +389,7 @@
     }
 
     // Stop the camera, cancel tracking, and restore the off state.
-    async function stopCamera() {
+    async function stopCamera(preserveResult = false) {
       isRunning = false;
       gameActive = false;
       clearInterval(timerInterval);
@@ -354,7 +403,7 @@
 
       empty.style.display = "block";
       hint.classList.remove("countdown");
-      startButton.textContent = "Start 20-second battle";
+      if (!preserveResult) result.style.display = "none";
 
       if (timer.textContent !== "0 seconds") {
         timer.textContent = "20 seconds";
@@ -407,6 +456,12 @@
         empty.style.display = "none";
         startButton.textContent = "Stop battle";
 
+        try {
+          result.style.display = "none";
+        } catch {
+          // Ignore if result element is not found
+        }
+
         startBattleTimer();
         processFrame();
       } catch (error) {
@@ -424,6 +479,7 @@
       repetitions = 0;
       count.textContent = repetitions;
       wasInPose = false;
+      result.style.display = "none";
       timer.textContent = "20 seconds";
       hint.classList.remove("countdown");
       hint.textContent = "Score reset — start the battle";
@@ -436,8 +492,11 @@
       gameActive = false;
       clearInterval(timerInterval);
       timer.textContent = "0 seconds";
-      hint.textContent = `Time! Your score: ${repetitions}`;
-      await stopCamera();
+      hint.textContent = "";
+      hint.classList.remove("countdown");
+      finalCount.textContent = repetitions;
+      result.style.display = "grid";
+      await stopCamera(true);
     }
 
     // Start with 3–2–1–GO, then begin the 20-second game timer.
@@ -453,6 +512,7 @@
       clearInterval(timerInterval);
       clearTimeout(gameTimeout);
 
+      hint.classList.add("countdown");
       hint.textContent = "3";
 
       countdownTimeout = setTimeout(() => {
