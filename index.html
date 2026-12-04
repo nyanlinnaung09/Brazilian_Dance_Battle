@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Brazilian Dance No.</title>
+  <title>Brazilian dance counter</title>
 
   <style>
     * {
@@ -15,54 +15,49 @@
       min-height: 100vh;
       display: grid;
       place-items: center;
-      background: #090c12;
-      color: #f4f6f8;
+      background: #010101;
+      color: #FFFFFF;
       font: 16px system-ui;
     }
 
     .app {
-      width: min(1000px, 92vw);
+      width: min(1100px, 94vw);
     }
 
     header {
-      color: #c5f36b;
-      font-size: 13px;
+      color: #EE1D52;
+      font-size: 16px;
       letter-spacing: .15em;
     }
 
     h1 {
-      margin: 8px 0;
-      font-size: clamp(36px, 6vw, 64px);
+      margin: 8px 0 0;
+      font-size: clamp(42px, 7vw, 72px);
       letter-spacing: -.06em;
-    }
-
-    p,
-    .status {
-      color: #9ba6b4;
     }
 
     .layout {
       display: grid;
-      grid-template-columns: 1.5fr .8fr;
-      gap: 18px;
+      grid-template-columns: 7fr 3fr;
+      gap: 20px;
     }
 
     .panel {
-      padding: 16px;
-      border: 1px solid #28313e;
+      padding: 20px;
+      border: 1px solid #69C9D0;
       border-radius: 18px;
-      background: #111722;
+      background: #111111;
     }
 
     .cam {
       position: relative;
       aspect-ratio: 16 / 10;
-      min-height: 250px;
+      min-height: 320px;
       display: grid;
       place-items: center;
       overflow: hidden;
       border-radius: 12px;
-      background: #05080d;
+      background: #010101;
     }
 
     .cam video,
@@ -80,59 +75,103 @@
 
     .empty {
       z-index: 1;
-      max-width: 260px;
-      color: #9aa5b4;
+      max-width: 380px;
+      color: #69C9D0;
+      font-size: 18px;
+      line-height: 1.45;
       text-align: center;
     }
 
-    .live,
+    .result {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      display: none;
+      place-items: center;
+      text-align: center;
+      background: #010101;
+      color: #FFFFFF;
+      padding: 24px;
+    }
+
+    .result h2 {
+      margin: 0 0 12px;
+      color: #EE1D52;
+      font-size: clamp(42px, 7vw, 72px);
+    }
+
+    .result p {
+      margin: 0;
+      color: #69C9D0;
+      font-size: clamp(24px, 4vw, 38px);
+      font-weight: 700;
+    }
+
+    .result em {
+      display: block;
+      margin-top: 18px;
+      color: #FFFFFF;
+      font-size: clamp(16px, 2vw, 24px);
+      font-weight: 400;
+    }
+
     .hint {
       position: absolute;
       z-index: 3;
-      padding: 8px 11px;
+      padding: 10px 14px;
       border-radius: 8px;
-      background: #111c;
-      font-size: 12px;
+      background: #010101;
+      color: #FFFFFF;
+      font-size: 14px;
+      bottom: 12px;
     }
 
-    .live {
-      top: 12px;
-      left: 12px;
-      color: #c5f36b;
-    }
-
-    .hint {
-      bottom: 10px;
+    .hint.countdown {
+      top: 50%;
+      bottom: auto;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: auto;
+      padding: 0;
+      background: transparent;
+      font-size: 81px;
+      line-height: 1;
+      font-weight: 900;
+      text-align: center;
+      text-shadow: 0 3px 12px #010101;
     }
 
     .btn {
-      margin: 12px 8px 0 0;
-      padding: 12px 17px;
+      margin: 14px 10px 0 0;
+      padding: 15px 22px;
       border: 0;
       border-radius: 10px;
+      font-size: 16px;
       font-weight: 700;
       cursor: pointer;
     }
 
     .start {
-      background: #c5f36b;
+      color: #FFFFFF;
+      background: #EE1D52;
     }
 
     .reset {
-      color: white;
-      background: #27313e;
+      color: #010101;
+      background: #69C9D0;
     }
 
     .count {
-      color: #c5f36b;
-      font-size: 100px;
+      color: #EE1D52;
+      font-size: 120px;
       font-weight: 700;
       line-height: 1;
     }
 
     .label {
-      color: #a5afbd;
-      font-size: 11px;
+      color: #69C9D0;
+      font-size: 30px;
+      font-weight: 700;
       letter-spacing: .12em;
     }
 
@@ -144,9 +183,9 @@
     }
 
     .privacy {
-      margin-top: 15px;
-      color: #7e8a9c;
-      font-size: 11px;
+      margin-top: 18px;
+      color: #69C9D0;
+      font-size: 13px;
     }
 
     @media (max-width: 700px) {
@@ -155,21 +194,22 @@
       }
 
       .count {
-        font-size: 75px;
+        font-size: 90px;
       }
 
       .cam {
-        min-height: 250px;
+        min-height: 280px;
+      }
+
+      .empty {
+        font-size: 16px;
       }
     }
   </style>
 </head>
-
 <body>
   <main class="app">
-    <header>MOVE / COUNTER · MOTION SESSION</header>
-    <h1>Find your rhythm.</h1>
-    <p>Hit the shoulder pose, release, and count your Brazilian dance no.</p>
+    <h1>Brazilian dance counter 🇧🇷</h1>
 
     <div class="layout">
       <section class="panel">
@@ -180,31 +220,32 @@
           <div class="empty" id="empty">
             ◎<br>
             <b style="color: white">Your camera is ready when you are</b><br>
-            Allow camera access and stand back so your upper body is in view.
+            Allow camera access and stand back so your upper body is in view.<br>
+            You will have 20 seconds to dance.
           </div>
 
-          <div class="live" id="live">CAMERA OFF</div>
+          <div class="result" id="result">
+            <div>
+              <h2>Congrats!</h2>
+              <p>You got total of <br> <span id="finalCount">0</span> 🇧🇷 dances <br> in 20s.</p>
+              <em>Use #BDC when posting ur result on tt or ig</em>
+            </div>
+          </div>
+
           <div class="hint" id="hint">Your pose will show here</div>
         </div>
 
-        <button class="btn start" id="start">Start camera</button>
-        <button class="btn reset" id="reset">Reset count</button>
-        <div class="status" id="status">Camera is off</div>
+        <button class="btn start" id="start">Start battle</button>
+        <button class="btn reset" id="reset">Reset score</button>
       </section>
 
       <aside class="panel">
-        <div class="label">YOUR COUNT</div>
+        <div class="label">Total dances</div>
         <div class="count" id="count">0</div>
-        <b>Brazilian dance no.</b>
-
-        <div class="info">
-          1 · Stand facing the camera with your upper body in view.<br>
-          2 · Bring one hand across your chest toward the opposite shoulder.<br>
-          3 · Lower your arm again. Each pose and release adds one.
-        </div>
+        <div class="label" id="timer">20 seconds</div>
 
         <div class="privacy">
-          Video is processed on this device. Nothing is recorded or uploaded.
+          Video is processed on this device. <br> Nothing is recorded or uploaded.
         </div>
       </aside>
     </div>
@@ -218,10 +259,12 @@
 
     // Interface elements that show camera state, instructions, and the count.
     const empty = document.getElementById("empty");
-    const live = document.getElementById("live");
     const hint = document.getElementById("hint");
-    const status = document.getElementById("status");
+    const result = document.getElementById("result");
+    const finalCount = document.getElementById("finalCount");
+
     const count = document.getElementById("count");
+    const timer = document.getElementById("timer");
     const startButton = document.getElementById("start");
     const resetButton = document.getElementById("reset");
 
@@ -233,6 +276,12 @@
     let repetitions = 0;
     let lastCountTime = 0;
     let animationFrame;
+    let gameActive = false;
+    let gameDeadline = 0;
+    let timerInterval;
+    let gameTimeout;
+    let startHintTimeout;
+    let countdownTimeout;
 
     // Calculate the straight-line distance between two pose landmarks.
     function distance(a, b) {
@@ -253,51 +302,28 @@
       return Math.acos(Math.max(-1, Math.min(1, cosine))) * 180 / Math.PI;
     }
 
-    // Determine whether either hand is raised across the chest to the
-    // opposite shoulder, based on MediaPipe pose landmark positions.
+    // Count when either fist/wrist is brought close to a shoulder.
     function isShoulderPose(landmarks) {
       if (!landmarks) return false;
 
-      // Both shoulders and both arms must be visible enough to evaluate.
-      const requiredPoints = [11, 12, 13, 14, 15, 16];
-      if (requiredPoints.some(index => landmarks[index].visibility < .48)) {
-        return false;
-      }
-
       const shoulderSpan = distance(landmarks[11], landmarks[12]);
+      if (!shoulderSpan) return false;
 
-      // [shoulder, elbow, wrist, opposite shoulder] for both arms.
-      const armChecks = [
-        [11, 13, 15, 12],
-        [12, 14, 16, 11]
-      ];
+      const shoulders = [landmarks[11], landmarks[12]];
+      const wrists = [landmarks[15], landmarks[16]];
 
-      return armChecks.some(([shoulder, elbow, wrist, opposite]) => {
-        const wristNearOppositeShoulder =
-          distance(landmarks[wrist], landmarks[opposite]) < shoulderSpan * 1.05;
-
-        // Check that the wrist crosses the center of the chest.
-        const wristAcrossChest =
-          (landmarks[wrist].x - landmarks[opposite].x) *
-            (landmarks[shoulder].x - landmarks[opposite].x) < 0 ||
-          distance(landmarks[wrist], landmarks[opposite]) < shoulderSpan * .72;
-
-        const armIsBent =
-          landmarks[wrist].y < landmarks[elbow].y + .22;
-
-        const elbowAngle = angle(
-          landmarks[shoulder],
-          landmarks[elbow],
-          landmarks[wrist]
-        );
-
-        return wristNearOppositeShoulder && wristAcrossChest &&
-          armIsBent && elbowAngle < 155;
-      });
+      return wrists.some(wrist =>
+        shoulders.some(shoulder =>
+          wrist.visibility >= .48 &&
+          shoulder.visibility >= .48 &&
+          distance(wrist, shoulder) < shoulderSpan * .65
+        )
+      );
     }
 
     // Draw a simple lime-green skeleton over the camera feed.
     function drawPose(landmarks) {
+      canvas
       canvas.width = video.videoWidth;
       canvas.height = video.videoHeight;
       context.clearRect(0, 0, canvas.width, canvas.height);
@@ -312,7 +338,7 @@
         [12, 24], [23, 24]
       ];
 
-      context.strokeStyle = "#c5f36b";
+      context.strokeStyle = "#EE1D52";
       context.lineWidth = 4;
 
       for (const [start, end] of connections) {
@@ -341,29 +367,18 @@
         drawPose(landmarks);
 
         if (inPose) {
-          hint.textContent = "Pose found — lower your arm to count";
-          status.textContent = "Pose detected";
-
-          // Enter the pose state once, with a short debounce period.
-          if (!wasInPose && performance.now() - lastCountTime > 800) {
-            wasInPose = true;
-          }
-        } else {
-          hint.textContent = wasInPose
-            ? "Nice — one counted! Find the pose again"
-            : "Bring one hand across to the opposite shoulder";
-
-          status.textContent = landmarks
-            ? "Move into the pose"
-            : "Step into view";
-
-          // A completed pose-and-release cycle increments the count.
-          if (wasInPose) {
+          if (!wasInPose && gameActive && performance.now() - lastCountTime > 300) {
             repetitions += 1;
             count.textContent = repetitions;
-            wasInPose = false;
+            wasInPose = true;
             lastCountTime = performance.now();
+            hint.textContent = "Oh damm good one";
           }
+        } else {
+          hint.textContent = gameActive
+            ? "Not quit yet"
+            : hint.textContent;
+          wasInPose = false;
         }
       } catch (error) {
         console.error(error);
@@ -374,17 +389,26 @@
     }
 
     // Stop the camera, cancel tracking, and restore the off state.
-    async function stopCamera() {
+    async function stopCamera(preserveResult = false) {
       isRunning = false;
+      gameActive = false;
+      clearInterval(timerInterval);
+      clearTimeout(gameTimeout);
+      clearTimeout(startHintTimeout);
+      clearTimeout(countdownTimeout);
       cancelAnimationFrame(animationFrame);
 
       stream?.getTracks().forEach(track => track.stop());
       video.srcObject = null;
 
       empty.style.display = "block";
-      live.textContent = "CAMERA OFF";
-      startButton.textContent = "Start camera";
-      status.textContent = "Camera is off";
+      hint.classList.remove("countdown");
+      if (!preserveResult) result.style.display = "none";
+
+      if (timer.textContent !== "0 seconds") {
+        timer.textContent = "20 seconds";
+        hint.textContent = "Battle stopped — start again when ready";
+      }
     }
 
     // Request camera access, load MediaPipe, and begin pose detection.
@@ -395,9 +419,6 @@
       }
 
       try {
-        status.textContent = "Loading pose tracking…";
-
-        // Prefer the front-facing camera and disable audio.
         stream = await navigator.mediaDevices.getUserMedia({
           video: { facingMode: "user" },
           audio: false
@@ -433,29 +454,104 @@
 
         isRunning = true;
         empty.style.display = "none";
-        live.textContent = "CAMERA LIVE";
-        startButton.textContent = "Stop camera";
-        status.textContent = "Camera on · stand in frame";
+        startButton.textContent = "Stop battle";
 
+        try {
+          result.style.display = "none";
+        } catch {
+          // Ignore if result element is not found
+        }
+
+        startBattleTimer();
         processFrame();
       } catch (error) {
         console.error(error);
         stream?.getTracks().forEach(track => track.stop());
-
-        status.textContent = error.name === "NotAllowedError"
-          ? "Allow camera permission to begin"
-          : "Could not start camera — try again";
 
         startButton.textContent = "Try again";
       }
     }
 
     // Reset the repetition count and prepare for a new pose cycle.
-    function resetCount() {
+    async function resetCount() {
+      if (isRunning) await stopCamera();
+
       repetitions = 0;
       count.textContent = repetitions;
       wasInPose = false;
-      hint.textContent = "Count reset — find your pose";
+      result.style.display = "none";
+      timer.textContent = "20 seconds";
+      hint.classList.remove("countdown");
+      hint.textContent = "Score reset — start the battle";
+    }
+
+    // End the battle after 20 seconds and display the player's score.
+    async function endBattle() {
+      if (!gameActive) return;
+
+      gameActive = false;
+      clearInterval(timerInterval);
+      timer.textContent = "0 seconds";
+      hint.textContent = "";
+      hint.classList.remove("countdown");
+      finalCount.textContent = repetitions;
+      result.style.display = "grid";
+      await stopCamera(true);
+    }
+
+    // Start with 3–2–1–GO, then begin the 20-second game timer.
+    function startBattleTimer() {
+      repetitions = 0;
+      count.textContent = "0";
+      wasInPose = false;
+      gameActive = false;
+      timer.textContent = "20 seconds";
+
+      clearTimeout(countdownTimeout);
+      clearTimeout(startHintTimeout);
+      clearInterval(timerInterval);
+      clearTimeout(gameTimeout);
+
+      hint.classList.add("countdown");
+      hint.textContent = "3";
+
+      countdownTimeout = setTimeout(() => {
+        if (!isRunning) return;
+        hint.textContent = "2";
+
+        countdownTimeout = setTimeout(() => {
+          if (!isRunning) return;
+          hint.textContent = "1";
+
+          countdownTimeout = setTimeout(() => {
+            if (!isRunning) return;
+            hint.textContent = "GO!!!";
+
+            countdownTimeout = setTimeout(() => {
+              if (!isRunning) return;
+
+              gameActive = true;
+              wasInPose = false;
+              gameDeadline = performance.now() + 20000;
+              hint.classList.remove("countdown");
+              hint.textContent = "Bring a fist near a shoulder";
+
+              timerInterval = setInterval(() => {
+                const remaining = Math.max(0, gameDeadline - performance.now());
+                timer.textContent = `${Math.ceil(remaining / 1000)} seconds`;
+
+                if (remaining <= 0) {
+                  endBattle();
+                }
+              }, 100);
+
+              gameTimeout = setTimeout(() => {
+                if (gameActive) endBattle();
+              }, 20000);
+            }, 700);
+          }, 1000);
+        }, 1000);
+      }, 1000);
     }
 
     // Connect user controls to their corresponding functions.
