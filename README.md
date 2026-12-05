@@ -4,7 +4,7 @@ A small browser based dance battle game. The app uses your webcam and MediaPipe 
 
 ## Play
 
-Open the [live version](https://bdcbraziliandancecounter.vercel.app) in a modern browser, allow camera access, and select **Start battle**. Stand far enough back for your upper body to be visible. After the 3–2–1 countdown, bring a fist or wrist near either shoulder as many times as you can. Your total appears when the round ends.
+Open the <a href="https://bdcbraziliandancecounter.vercel.app" target="_blank" rel="noopener noreferrer">live version</a> in a modern browser, allow camera access, and select **Start battle**. Stand far enough back for your upper body to be visible. After the 3–2–1 countdown, bring a fist or wrist near either shoulder as many times as you can. Your total appears when the round ends.
 
 Use **Reset score** to clear the count. The page also includes an optional embedded music video.
 
